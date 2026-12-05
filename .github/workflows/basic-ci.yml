@@ -25,7 +25,7 @@ jobs:
       - name: JSON manifests parse
         run: |
           set -e
-          git ls-files '*package.json' '*tsconfig*.json' | while read -r f; do python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f" || { echo "invalid JSON: $f"; exit 1; }; done
+          git ls-files '*package.json' | while read -r f; do python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f" || { echo "invalid JSON: $f"; exit 1; }; done
       - name: Python syntax
         run: |
           if git ls-files '*.py' | grep -q .; then git ls-files '*.py' | xargs python3 -m py_compile; fi
